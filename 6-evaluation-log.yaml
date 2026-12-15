@@ -1,208 +1,268 @@
 metadata:
   id: GEMARA-SELF-EVAL-PROTOTYPE
   type: EvaluationLog
-  gemara-version: "1.6.0"
-  version: 0.1.0
-  description: >
-    Prototype self-evaluation of gemaraproj/gemara and gemaraproj/go-gemara against the
-    Gemara self-conformance controls, produced by running the checks on shallow clones of
-    both repositories (default branch) on 2026-12-14.
+  gemara-version: 1.6.0
+  version: 0.2.0
+  description: Prototype self-evaluation of gemaraproj/gemara and gemaraproj/go-gemara against the Gemara self-conformance
+    controls, produced by drift_sentinel_prototype.py on checkouts of both repositories' default branches on 2026-12-15.
   author:
     id: drift-sentinel-prototype
     name: Drift Sentinel (prototype script)
     type: Software
   mapping-references:
-    - id: GEMARA-SELF-CONTROLS
-      title: Gemara Self-Conformance Controls
-      version: 0.1.0
+  - id: GEMARA-SELF-CONTROLS
+    title: Gemara Self-Conformance Controls
+    version: 0.1.0
 result: Failed
 target:
   id: gemara-spec-and-go-sdk
   name: Gemara specification repository and go-gemara SDK
   type: Software
 evaluations:
-  - name: "Schemas compile"
-    control:
+- name: Schemas compile
+  control:
+    reference-id: GEMARA-SELF-CONTROLS
+    entry-id: GSC-SCHEMA-01
+  result: Passed
+  message: cue eval . --all-errors succeeded
+  assessment-logs:
+  - requirement:
       reference-id: GEMARA-SELF-CONTROLS
-      entry-id: GSC-SCHEMA-01
+      entry-id: GSC-SCHEMA-01.01
+    description: Evaluate all CUE schemas without errors
     result: Passed
-    message: "cue eval . --all-errors succeeded"
-    assessment-logs:
-      - requirement:
-          reference-id: GEMARA-SELF-CONTROLS
-          entry-id: GSC-SCHEMA-01.01
-        description: "Evaluate all CUE schemas without errors"
-        result: Passed
-        message: "cue eval . --all-errors succeeded"
-        applicability: [spec-repo]
-        steps:
-          - "cd gemara && cue eval . --all-errors"
-        start: 2026-12-14T04:30:24Z
-        end: 2026-12-14T04:30:24Z
-  - name: "Compatibility gate"
-    control:
+    message: cue eval . --all-errors succeeded
+    applicability: &id001
+    - spec-repo
+    steps:
+    - cd <spec repo> && cue eval . --all-errors
+    start: '2026-12-15T10:19:24Z'
+    end: '2026-12-15T10:19:25Z'
+- name: Compatibility gate
+  control:
+    reference-id: GEMARA-SELF-CONTROLS
+    entry-id: GSC-SCHEMA-02
+  result: Passed
+  message: ci.yml runs make breaking-check on pull requests to main
+  assessment-logs:
+  - requirement:
       reference-id: GEMARA-SELF-CONTROLS
-      entry-id: GSC-SCHEMA-02
+      entry-id: GSC-SCHEMA-02.01
+    description: Pull request workflow runs the compatibility check
     result: Passed
-    message: "ci.yml runs make breaking-check on pull requests to main"
-    assessment-logs:
-      - requirement:
-          reference-id: GEMARA-SELF-CONTROLS
-          entry-id: GSC-SCHEMA-02.01
-        description: "Pull request workflow runs the compatibility check"
-        result: Passed
-        message: "ci.yml runs make breaking-check on pull requests to main"
-        applicability: [spec-repo]
-        steps:
-          - "read gemara/.github/workflows/ci.yml"
-          - "look for the make breaking-check step"
-        start: 2026-12-14T04:30:24Z
-        end: 2026-12-14T04:30:24Z
-  - name: "SDK tracks spec"
-    control:
+    message: ci.yml runs make breaking-check on pull requests to main
+    applicability: *id001
+    steps:
+    - read .github/workflows/ci.yml
+    - look for the make breaking-check step
+    start: '2026-12-15T10:19:25Z'
+    end: '2026-12-15T10:19:25Z'
+- name: SDK tracks spec
+  control:
+    reference-id: GEMARA-SELF-CONTROLS
+    entry-id: GSC-SDK-01
+  result: Failed
+  message: go-gemara Makefile pins spec v1.5.0; latest spec release tag is v1.6.0
+  assessment-logs:
+  - requirement:
       reference-id: GEMARA-SELF-CONTROLS
-      entry-id: GSC-SDK-01
+      entry-id: GSC-SDK-01.01
+    description: SDK pinned spec version equals latest spec release
     result: Failed
-    message: "go-gemara Makefile pins spec v1.5.0; latest spec release tag is v1.6.0"
-    assessment-logs:
-      - requirement:
-          reference-id: GEMARA-SELF-CONTROLS
-          entry-id: GSC-SDK-01.01
-        description: "SDK pinned spec version equals latest spec release"
-        result: Failed
-        message: "go-gemara Makefile pins spec v1.5.0; latest spec release tag is v1.6.0"
-        applicability: [go-sdk]
-        steps:
-          - "read SPECVERSION from go-gemara/Makefile"
-          - "list release tags of gemaraproj/gemara"
-          - "compare the two"
-        start: 2026-12-14T04:30:24Z
-        end: 2026-12-14T04:30:24Z
-  - name: "Pinned dependencies"
-    control:
+    message: go-gemara Makefile pins spec v1.5.0; latest spec release tag is v1.6.0
+    applicability:
+    - go-sdk
+    steps:
+    - read SPECVERSION from the SDK Makefile
+    - list release tags of gemaraproj/gemara
+    - compare the two
+    start: '2026-12-15T10:19:25Z'
+    end: '2026-12-15T10:19:26Z'
+- name: Pinned dependencies
+  control:
+    reference-id: GEMARA-SELF-CONTROLS
+    entry-id: GSC-REL-01
+  result: Passed
+  message: 43 external action references checked; 0 not pinned to a commit SHA
+  assessment-logs:
+  - requirement:
       reference-id: GEMARA-SELF-CONTROLS
-      entry-id: GSC-REL-01
+      entry-id: GSC-REL-01.01
+    description: Every external action reference is a full commit SHA
     result: Passed
-    message: "43 external action references checked; 0 not pinned to a commit SHA"
-    assessment-logs:
-      - requirement:
-          reference-id: GEMARA-SELF-CONTROLS
-          entry-id: GSC-REL-01.01
-        description: "Every external action reference is a full commit SHA"
-        result: Passed
-        message: "43 external action references checked; 0 not pinned to a commit SHA"
-        applicability: [spec-repo, go-sdk]
-        steps:
-          - "scan uses: lines in both repositories' workflows and composite actions"
-          - "require @<40 hex characters>"
-        start: 2026-12-14T04:30:24Z
-        end: 2026-12-14T04:30:24Z
-  - name: "Evidence retained"
-    control:
+    message: 43 external action references checked; 0 not pinned to a commit SHA
+    applicability: &id002
+    - spec-repo
+    - go-sdk
+    steps:
+    - 'scan uses: lines in both repositories'' workflows and composite actions'
+    - require @<40 hex characters>
+    start: '2026-12-15T10:19:26Z'
+    end: '2026-12-15T10:19:26Z'
+- name: Workflow least privilege
+  control:
+    reference-id: GEMARA-SELF-CONTROLS
+    entry-id: GSC-REL-04
+  result: Failed
+  message: 'top-level permissions mapping across 14 workflows: 7 workflows not compliant (spec-repo:baseline-scanner.yml,
+    spec-repo:ci.yml, spec-repo:codeql.yml, spec-repo:pr-title.yml, spec-repo:release.yml, go-sdk:ci.yml ...); persist-credentials
+    false on every checkout: 2 checkout steps not compliant (spec-repo:baseline-scanner.yml:osps-assessment, spec-repo:codeql.yml:analyze);
+    timeout-minutes on every job that runs steps: 12 jobs not compliant (spec-repo:baseline-scanner.yml:osps-assessment,
+    spec-repo:codeql.yml:analyze, spec-repo:release.yml:publish-cue, spec-repo:release.yml:publish-openapi, spec-repo:release.yml:notify-website,
+    spec-repo:stale.yaml:stale ...)'
+  assessment-logs:
+  - requirement:
       reference-id: GEMARA-SELF-CONTROLS
-      entry-id: GSC-REL-02
+      entry-id: GSC-REL-04.01
+    description: Top-level permissions declared as a mapping in every workflow
     result: Failed
-    message: "Baseline scan results are kept only as workflow artifacts (gemara: retention-days 30; go-gemara: retention-days 30); no Gemara EvaluationLog is published with a release"
-    assessment-logs:
-      - requirement:
-          reference-id: GEMARA-SELF-CONTROLS
-          entry-id: GSC-REL-02.01
-        description: "Evaluation results published as a Gemara EvaluationLog with each release"
-        result: Failed
-        message: "Baseline scan results are kept only as workflow artifacts (gemara: retention-days 30; go-gemara: retention-days 30); no Gemara EvaluationLog is published with a release"
-        applicability: [spec-repo, go-sdk]
-        steps:
-          - "read both baseline-scanner.yml workflows"
-          - "search both repositories' workflows for any log publishing or signing step"
-        start: 2026-12-14T04:30:24Z
-        end: 2026-12-14T04:30:24Z
-  - name: "Pre-release audit"
-    control:
+    message: 'top-level permissions mapping across 14 workflows: 7 workflows not compliant (spec-repo:baseline-scanner.yml,
+      spec-repo:ci.yml, spec-repo:codeql.yml, spec-repo:pr-title.yml, spec-repo:release.yml, go-sdk:ci.yml ...)'
+    applicability: *id002
+    steps:
+    - parse every workflow file
+    - check the top-level permissions key is a mapping
+    start: '2026-12-15T10:19:26Z'
+    end: '2026-12-15T10:19:26Z'
+  - requirement:
       reference-id: GEMARA-SELF-CONTROLS
-      entry-id: GSC-REL-03
+      entry-id: GSC-REL-04.02
+    description: persist-credentials is false on every checkout
+    result: Failed
+    message: 'persist-credentials false on every checkout: 2 checkout steps not compliant (spec-repo:baseline-scanner.yml:osps-assessment,
+      spec-repo:codeql.yml:analyze)'
+    applicability: *id002
+    steps:
+    - parse every workflow job
+    - find actions/checkout steps and read with.persist-credentials
+    start: '2026-12-15T10:19:26Z'
+    end: '2026-12-15T10:19:26Z'
+  - requirement:
+      reference-id: GEMARA-SELF-CONTROLS
+      entry-id: GSC-REL-04.03
+    description: Every job that runs steps sets timeout-minutes
+    result: Failed
+    message: 'timeout-minutes on every job that runs steps: 12 jobs not compliant (spec-repo:baseline-scanner.yml:osps-assessment,
+      spec-repo:codeql.yml:analyze, spec-repo:release.yml:publish-cue, spec-repo:release.yml:publish-openapi, spec-repo:release.yml:notify-website,
+      spec-repo:stale.yaml:stale ...)'
+    applicability: *id002
+    steps:
+    - parse every workflow job
+    - skip jobs that only call a reusable workflow
+    start: '2026-12-15T10:19:26Z'
+    end: '2026-12-15T10:19:26Z'
+- name: Evidence retained
+  control:
+    reference-id: GEMARA-SELF-CONTROLS
+    entry-id: GSC-REL-02
+  result: Failed
+  message: 'Baseline scan results are kept only as workflow artifacts (spec-repo: retention-days 30; go-sdk: retention-days
+    30); no Gemara EvaluationLog is published with a release'
+  assessment-logs:
+  - requirement:
+      reference-id: GEMARA-SELF-CONTROLS
+      entry-id: GSC-REL-02.01
+    description: Evaluation results published as a Gemara EvaluationLog with each release
+    result: Failed
+    message: 'Baseline scan results are kept only as workflow artifacts (spec-repo: retention-days 30; go-sdk: retention-days
+      30); no Gemara EvaluationLog is published with a release'
+    applicability: *id002
+    steps:
+    - read both baseline-scanner.yml workflows
+    - search both repositories' workflows for any log publishing or signing step
+    start: '2026-12-15T10:19:26Z'
+    end: '2026-12-15T10:19:26Z'
+- name: Pre-release audit
+  control:
+    reference-id: GEMARA-SELF-CONTROLS
+    entry-id: GSC-REL-03
+  result: Not Run
+  message: No pre-release audit has been defined or run yet; planned for week 11.
+  assessment-logs:
+  - requirement:
+      reference-id: GEMARA-SELF-CONTROLS
+      entry-id: GSC-REL-03.01
+    description: Maintainer completed an AuditLog before tagging
     result: Not Run
-    message: "No pre-release audit has been defined or run yet; planned for weeks 9 to 11."
-    assessment-logs:
-      - requirement:
-          reference-id: GEMARA-SELF-CONTROLS
-          entry-id: GSC-REL-03.01
-        description: "Maintainer completed an AuditLog before tagging"
-        result: Not Run
-        message: "Manual step, not yet defined."
-        applicability: [spec-repo, go-sdk]
-        steps:
-          - "complete AuditLog for the release candidate"
-  - name: "Self-assessment"
-    control:
+    message: Manual step, not yet defined.
+    applicability: *id002
+    steps:
+    - complete an AuditLog for the release candidate
+- name: Self-assessment
+  control:
+    reference-id: GEMARA-SELF-CONTROLS
+    entry-id: GSC-PROJ-01
+  result: Failed
+  message: 'spec-repo: not completed; go-sdk: not completed'
+  assessment-logs:
+  - requirement:
       reference-id: GEMARA-SELF-CONTROLS
-      entry-id: GSC-PROJ-01
+      entry-id: GSC-PROJ-01.01
+    description: Security Insights contains a completed self-assessment
     result: Failed
-    message: "gemara: not completed; go-gemara: not completed"
-    assessment-logs:
-      - requirement:
-          reference-id: GEMARA-SELF-CONTROLS
-          entry-id: GSC-PROJ-01.01
-        description: "Security Insights contains a completed self-assessment"
-        result: Failed
-        message: "gemara: not completed; go-gemara: not completed"
-        applicability: [spec-repo, go-sdk]
-        steps:
-          - "read security-insights.yml in both repositories"
-          - "look for the unfinished self-assessment comment"
-        start: 2026-12-14T04:30:24Z
-        end: 2026-12-14T04:30:24Z
-  - name: "Baseline scan currency"
-    control:
+    message: 'spec-repo: not completed; go-sdk: not completed'
+    applicability: *id002
+    steps:
+    - read security-insights.yml in both repositories
+    - look for the unfinished self-assessment comment
+    start: '2026-12-15T10:19:26Z'
+    end: '2026-12-15T10:19:26Z'
+- name: Baseline scan currency
+  control:
+    reference-id: GEMARA-SELF-CONTROLS
+    entry-id: GSC-PROJ-02
+  result: Needs Review
+  message: Both scanners use catalog osps-baseline-2026-02; whether a newer Baseline release exists was not verified
+    in this run.
+  assessment-logs:
+  - requirement:
       reference-id: GEMARA-SELF-CONTROLS
-      entry-id: GSC-PROJ-02
+      entry-id: GSC-PROJ-02.01
+    description: Scanner catalog version matches the latest Baseline release
     result: Needs Review
-    message: "Both scanners use catalog osps-baseline-2026-02; whether a newer Baseline release exists was not verified in this run."
-    assessment-logs:
-      - requirement:
-          reference-id: GEMARA-SELF-CONTROLS
-          entry-id: GSC-PROJ-02.01
-        description: "Scanner catalog version matches the latest Baseline release"
-        result: Needs Review
-        message: "Catalog osps-baseline-2026-02 in use; latest release not confirmed automatically."
-        applicability: [spec-repo, go-sdk]
-        steps:
-          - "read the catalog input of baseline-scanner.yml in both repositories"
-          - "compare with the latest Baseline release (manual)"
-        start: 2026-12-14T04:30:24Z
-        end: 2026-12-14T04:30:24Z
-  - name: "OpenAPI completeness"
-    control:
+    message: Catalog osps-baseline-2026-02 in use; latest release not confirmed automatically.
+    applicability: *id002
+    steps:
+    - read the catalog input of baseline-scanner.yml in both repositories
+    - compare with the latest Baseline release (manual)
+    start: '2026-12-15T10:19:26Z'
+    end: '2026-12-15T10:19:26Z'
+- name: OpenAPI completeness
+  control:
+    reference-id: GEMARA-SELF-CONTROLS
+    entry-id: GSC-SCHEMA-03
+  result: Not Run
+  message: Not run in the prototype. Needs the Go toolchain to generate the OpenAPI projection; planned as a Drift
+    Sentinel check.
+  assessment-logs:
+  - requirement:
       reference-id: GEMARA-SELF-CONTROLS
-      entry-id: GSC-SCHEMA-03
+      entry-id: GSC-SCHEMA-03.01
+    description: Every CUE definition field appears in the generated OpenAPI projection
     result: Not Run
-    message: "Not run in the prototype. Needs the Go toolchain to generate the OpenAPI projection; planned as a Drift Sentinel check."
-    assessment-logs:
-      - requirement:
-          reference-id: GEMARA-SELF-CONTROLS
-          entry-id: GSC-SCHEMA-03.01
-        description: "Every CUE definition field appears in the generated OpenAPI projection"
-        result: Not Run
-        message: "Check not implemented yet; related upstream issue gemaraproj/gemara#473."
-        applicability: [spec-repo]
-        steps:
-          - "make genopenapi"
-          - "compare the field set of each CUE definition with the generated schema"
-  - name: "Documentation consistency"
-    control:
+    message: Check not implemented yet; related upstream issue gemaraproj/gemara#473.
+    applicability: *id001
+    steps:
+    - make genopenapi
+    - compare the field set of each CUE definition with the generated schema
+- name: Documentation consistency
+  control:
+    reference-id: GEMARA-SELF-CONTROLS
+    entry-id: GSC-PROJ-03
+  result: Passed
+  message: No reference to the retired module path and no six-layer description in either repository's markdown
+    or source; the website is outside this check.
+  assessment-logs:
+  - requirement:
       reference-id: GEMARA-SELF-CONTROLS
-      entry-id: GSC-PROJ-03
+      entry-id: GSC-PROJ-03.01
+    description: No retired module path or contradictory layer count in repository files
     result: Passed
-    message: "No reference to the retired module path in either repository; the one layer-count mention says seven."
-    assessment-logs:
-      - requirement:
-          reference-id: GEMARA-SELF-CONTROLS
-          entry-id: GSC-PROJ-03.01
-        description: "No retired module path or contradictory layer count in repository files"
-        result: Passed
-        message: "grep found no ossf/gemara or ossf.github.io/gemara references and only 'seven-layer' in gemara/.coderabbit/philosophy.md. The documentation website is outside this check."
-        applicability: [spec-repo, go-sdk]
-        steps:
-          - "grep both repositories for ossf/gemara and ossf.github.io/gemara"
-          - "grep markdown files for layer-count phrases"
-        start: 2026-12-14T04:33:59Z
-        end: 2026-12-14T04:33:59Z
+    message: No reference to the retired module path and no six-layer description in either repository's markdown
+      or source; the website is outside this check.
+    applicability: *id002
+    steps:
+    - grep both repositories for ossf/gemara and ossf.github.io/gemara
+    - grep markdown files for six-layer phrases
+    start: '2026-12-15T10:19:26Z'
+    end: '2026-12-15T10:19:26Z'

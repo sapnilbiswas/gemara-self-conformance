@@ -23,7 +23,7 @@ target:
   id: gemara-spec-and-go-sdk
   name: Gemara specification repository and go-gemara SDK
   type: Software
-summary: 'Prototype audit of 10 controls: 4 strengths, 3 findings, 2 gaps and 1 observation. A release
+summary: 'Prototype audit of 11 controls: 4 strengths, 4 findings, 2 gaps and 1 observation. A release
   would be blocked until the findings and gaps are resolved or an exception is recorded.'
 criteria:
 - reference-id: GEMARA-SELF-POLICY
@@ -40,9 +40,9 @@ results:
     entries:
     - reference-id: GSC-SCHEMA-01
   evidence:
-  - id: EV-01
+  - id: EV-01-1
     type: EvaluationLog
-    collected-at: '2026-12-14T04:30:24Z'
+    collected-at: '2026-12-15T10:19:25Z'
     source:
       reference-id: GEMARA-SELF-EVAL-PROTOTYPE
       entry-id: GSC-SCHEMA-01.01
@@ -55,9 +55,9 @@ results:
     entries:
     - reference-id: GSC-SCHEMA-02
   evidence:
-  - id: EV-02
+  - id: EV-02-1
     type: EvaluationLog
-    collected-at: '2026-12-14T04:30:24Z'
+    collected-at: '2026-12-15T10:19:25Z'
     source:
       reference-id: GEMARA-SELF-EVAL-PROTOTYPE
       entry-id: GSC-SCHEMA-02.01
@@ -70,9 +70,9 @@ results:
     entries:
     - reference-id: GSC-SDK-01
   evidence:
-  - id: EV-03
+  - id: EV-03-1
     type: EvaluationLog
-    collected-at: '2026-12-14T04:30:24Z'
+    collected-at: '2026-12-15T10:19:26Z'
     source:
       reference-id: GEMARA-SELF-EVAL-PROTOTYPE
       entry-id: GSC-SDK-01.01
@@ -89,71 +89,108 @@ results:
     entries:
     - reference-id: GSC-REL-01
   evidence:
-  - id: EV-04
+  - id: EV-04-1
     type: EvaluationLog
-    collected-at: '2026-12-14T04:30:24Z'
+    collected-at: '2026-12-15T10:19:26Z'
     source:
       reference-id: GEMARA-SELF-EVAL-PROTOTYPE
       entry-id: GSC-REL-01.01
 - id: AR-05
+  title: Workflows run with least privilege
+  type: Finding
+  description: 'top-level permissions mapping across 14 workflows: 7 workflows not compliant (spec-repo:baseline-scanner.yml,
+    spec-repo:ci.yml, spec-repo:codeql.yml, spec-repo:pr-title.yml, spec-repo:release.yml, go-sdk:ci.yml
+    ...); persist-credentials false on every checkout: 2 checkout steps not compliant (spec-repo:baseline-scanner.yml:osps-assessment,
+    spec-repo:codeql.yml:analyze); timeout-minutes on every job that runs steps: 12 jobs not compliant
+    (spec-repo:baseline-scanner.yml:osps-assessment, spec-repo:codeql.yml:analyze, spec-repo:release.yml:publish-cue,
+    spec-repo:release.yml:publish-openapi, spec-repo:release.yml:notify-website, spec-repo:stale.yaml:stale
+    ...)'
+  criteria-reference:
+    reference-id: GEMARA-SELF-CONTROLS
+    entries:
+    - reference-id: GSC-REL-04
+  evidence:
+  - id: EV-05-1
+    type: EvaluationLog
+    collected-at: '2026-12-15T10:19:26Z'
+    source:
+      reference-id: GEMARA-SELF-EVAL-PROTOTYPE
+      entry-id: GSC-REL-04.01
+  - id: EV-05-2
+    type: EvaluationLog
+    collected-at: '2026-12-15T10:19:26Z'
+    source:
+      reference-id: GEMARA-SELF-EVAL-PROTOTYPE
+      entry-id: GSC-REL-04.02
+  - id: EV-05-3
+    type: EvaluationLog
+    collected-at: '2026-12-15T10:19:26Z'
+    source:
+      reference-id: GEMARA-SELF-EVAL-PROTOTYPE
+      entry-id: GSC-REL-04.03
+  recommendations:
+  - id: REC-05
+    text: Add an empty top-level permissions mapping to each workflow and grant the minimum per job.
+    required: true
+- id: AR-06
   title: Evaluation results are retained and published
   type: Finding
-  description: 'Baseline scan results are kept only as workflow artifacts (gemara: retention-days 30;
-    go-gemara: retention-days 30); no Gemara EvaluationLog is published with a release'
+  description: 'Baseline scan results are kept only as workflow artifacts (spec-repo: retention-days 30;
+    go-sdk: retention-days 30); no Gemara EvaluationLog is published with a release'
   criteria-reference:
     reference-id: GEMARA-SELF-CONTROLS
     entries:
     - reference-id: GSC-REL-02
   evidence:
-  - id: EV-05
+  - id: EV-06-1
     type: EvaluationLog
-    collected-at: '2026-12-14T04:30:24Z'
+    collected-at: '2026-12-15T10:19:26Z'
     source:
       reference-id: GEMARA-SELF-EVAL-PROTOTYPE
       entry-id: GSC-REL-02.01
   recommendations:
-  - id: REC-05
+  - id: REC-06
     text: Publish the log as a release asset or signed OCI bundle.
     required: true
-- id: AR-06
+- id: AR-07
   title: A pre-release audit is completed
   type: Gap
-  description: No pre-release audit has been defined or run yet; planned for weeks 9 to 11.
+  description: No pre-release audit has been defined or run yet; planned for week 11.
   criteria-reference:
     reference-id: GEMARA-SELF-CONTROLS
     entries:
     - reference-id: GSC-REL-03
   evidence:
-  - id: EV-06
+  - id: EV-07-1
     type: EvaluationLog
-    collected-at: '2026-12-14T04:30:24Z'
+    collected-at: '2026-12-15T00:00:00Z'
     source:
       reference-id: GEMARA-SELF-EVAL-PROTOTYPE
       entry-id: GSC-REL-03.01
   recommendations:
-  - id: REC-06
+  - id: REC-07
     text: Resolve GSC-REL-03 before the release is tagged.
     required: true
-- id: AR-07
+- id: AR-08
   title: The security self-assessment is completed
   type: Finding
-  description: 'gemara: not completed; go-gemara: not completed'
+  description: 'spec-repo: not completed; go-sdk: not completed'
   criteria-reference:
     reference-id: GEMARA-SELF-CONTROLS
     entries:
     - reference-id: GSC-PROJ-01
   evidence:
-  - id: EV-07
+  - id: EV-08-1
     type: EvaluationLog
-    collected-at: '2026-12-14T04:30:24Z'
+    collected-at: '2026-12-15T10:19:26Z'
     source:
       reference-id: GEMARA-SELF-EVAL-PROTOTYPE
       entry-id: GSC-PROJ-01.01
   recommendations:
-  - id: REC-07
+  - id: REC-08
     text: Resolve GSC-PROJ-01 before the release is tagged.
     required: true
-- id: AR-08
+- id: AR-09
   title: The scheduled baseline scan uses the current Baseline release
   type: Observation
   description: Both scanners use catalog osps-baseline-2026-02; whether a newer Baseline release exists
@@ -163,13 +200,13 @@ results:
     entries:
     - reference-id: GSC-PROJ-02
   evidence:
-  - id: EV-08
+  - id: EV-09-1
     type: EvaluationLog
-    collected-at: '2026-12-14T04:30:24Z'
+    collected-at: '2026-12-15T10:19:26Z'
     source:
       reference-id: GEMARA-SELF-EVAL-PROTOTYPE
       entry-id: GSC-PROJ-02.01
-- id: AR-09
+- id: AR-10
   title: Generated outputs contain every schema field
   type: Gap
   description: Not run in the prototype. Needs the Go toolchain to generate the OpenAPI projection; planned
@@ -179,30 +216,30 @@ results:
     entries:
     - reference-id: GSC-SCHEMA-03
   evidence:
-  - id: EV-09
+  - id: EV-10-1
     type: EvaluationLog
-    collected-at: '2026-12-14T04:30:24Z'
+    collected-at: '2026-12-15T00:00:00Z'
     source:
       reference-id: GEMARA-SELF-EVAL-PROTOTYPE
       entry-id: GSC-SCHEMA-03.01
   recommendations:
-  - id: REC-09
+  - id: REC-10
     text: Compare the field set of each definition in the CUE module with the generated schema and fail
       on any field that is missing.
     required: true
-- id: AR-10
+- id: AR-11
   title: Documentation in the repositories matches the current model
   type: Strength
-  description: No reference to the retired module path in either repository; the one layer-count mention
-    says seven.
+  description: No reference to the retired module path and no six-layer description in either repository's
+    markdown or source; the website is outside this check.
   criteria-reference:
     reference-id: GEMARA-SELF-CONTROLS
     entries:
     - reference-id: GSC-PROJ-03
   evidence:
-  - id: EV-10
+  - id: EV-11-1
     type: EvaluationLog
-    collected-at: '2026-12-14T04:33:59Z'
+    collected-at: '2026-12-15T10:19:26Z'
     source:
       reference-id: GEMARA-SELF-EVAL-PROTOTYPE
       entry-id: GSC-PROJ-03.01

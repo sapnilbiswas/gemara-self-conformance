@@ -81,6 +81,11 @@ imports:
         - id: CR-DEPS
           target-id: GSC-REL-01
           text: A contributor adding a workflow dependency MUST pin it to a full commit SHA.
+        - id: CR-WORKFLOW
+          target-id: GSC-REL-04
+          text: >
+            A contributor adding or changing a workflow MUST declare top-level permissions, set
+            persist-credentials to false on checkout and give every job a timeout.
         - id: CR-AUDIT
           target-id: GSC-REL-03
           text: A maintainer MUST complete and file the AuditLog before tagging a release.

@@ -8,11 +8,13 @@ TYPE={"Failed":"Finding","Not Run":"Gap","Needs Review":"Observation","Passed":"
 results=[]; counts=collections.Counter()
 for n,e in enumerate(ev["evaluations"],1):
     cid=e["control"]["entry-id"]; t=TYPE[e["result"]]; counts[t]+=1
-    when=next((a["end"] for a in e["assessment-logs"] if "end" in a), None) or ev["evaluations"][0]["assessment-logs"][0].get("end")
+    evid=[]
+    for k,a in enumerate(e["assessment-logs"],1):
+        w=a.get("end") or ev["metadata"].get("description","")[:0] or None
+        w=(w.strftime("%Y-%m-%dT%H:%M:%SZ") if hasattr(w,"strftime") else w) or "2026-12-15T00:00:00Z"
+        evid.append({"id":f"EV-{n:02d}-{k}","type":"EvaluationLog","collected-at":w,"source":{"reference-id":"GEMARA-SELF-EVAL-PROTOTYPE","entry-id":a["requirement"]["entry-id"]}})
     r={"id":f"AR-{n:02d}","title":ctl[cid]["title"],"type":t,"description":e["message"],
-       "criteria-reference":{"reference-id":"GEMARA-SELF-CONTROLS","entries":[{"reference-id":cid}]},
-       "evidence":[{"id":f"EV-{n:02d}","type":"EvaluationLog","collected-at":(when.strftime("%Y-%m-%dT%H:%M:%SZ") if hasattr(when,"strftime") else (when or "2026-12-14T00:00:00Z")),
-                    "source":{"reference-id":"GEMARA-SELF-EVAL-PROTOTYPE","entry-id":e["assessment-logs"][0]["requirement"]["entry-id"]}}]}
+       "criteria-reference":{"reference-id":"GEMARA-SELF-CONTROLS","entries":[{"reference-id":cid}]},"evidence":evid}
     if t in ("Finding","Gap"):
         rec=next((a.get("recommendation") for a in ctl[cid]["assessment-requirements"] if a.get("recommendation")),None)
         r["recommendations"]=[{"id":f"REC-{n:02d}","text":rec or f"Resolve {cid} before the release is tagged.","required":True}]

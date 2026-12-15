@@ -82,8 +82,9 @@ threats:
     group: integrity
     title: Compromised build or release dependency
     description: >
-      A CI action or reusable workflow that is not pinned changes under the project, and the
-      release pipeline publishes tampered output.
+      A CI action or reusable workflow that is not pinned changes under the project, or a workflow
+      runs with broad permissions and stored credentials, and the release pipeline publishes
+      tampered output.
     capabilities:
       - reference-id: GEMARA-SELF-CAPABILITIES
         entries:

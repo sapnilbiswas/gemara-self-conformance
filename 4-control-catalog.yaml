@@ -135,6 +135,29 @@ controls:
       - id: GSC-REL-03.01
         text: Before a release is tagged, a maintainer MUST complete an AuditLog that covers every required control.
         applicability: [spec-repo, go-sdk]
+  - id: GSC-REL-04
+    group: release
+    title: Workflows run with least privilege
+    objective: Limit what a compromised or misbehaving workflow step can reach, in line with OpenSSF CI/CD hardening practice.
+    guidelines:
+      - reference-id: GEMARA-SELF-GUIDANCE
+        entries:
+          - reference-id: OBJ-REL-02
+    threats:
+      - reference-id: GEMARA-SELF-THREATS
+        entries:
+          - reference-id: FM-06
+    assessment-requirements:
+      - id: GSC-REL-04.01
+        text: Every workflow MUST declare top-level permissions as a mapping (an empty mapping grants nothing) and grant extra permissions only at job level.
+        applicability: [spec-repo, go-sdk]
+        recommendation: Add an empty top-level permissions mapping to each workflow and grant the minimum per job.
+      - id: GSC-REL-04.02
+        text: Every actions/checkout step MUST set persist-credentials to false, unless a later step needs the token and says so in a comment.
+        applicability: [spec-repo, go-sdk]
+      - id: GSC-REL-04.03
+        text: Every job that runs steps MUST set timeout-minutes.
+        applicability: [spec-repo, go-sdk]
   - id: GSC-PROJ-01
     group: project
     title: The security self-assessment is completed
