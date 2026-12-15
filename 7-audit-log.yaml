@@ -1,0 +1,208 @@
+metadata:
+  id: GEMARA-SELF-AUDIT-PROTOTYPE
+  type: AuditLog
+  gemara-version: 1.6.0
+  version: 0.1.0
+  description: Prototype pre-release audit of the Gemara spec repo and go-gemara SDK, composed from the
+    prototype evaluation log.
+  author:
+    id: audit-composer-prototype
+    name: Audit Composer (prototype script)
+    type: Software
+  mapping-references:
+  - id: GEMARA-SELF-POLICY
+    title: Gemara Project Self-Conformance Policy
+    version: 0.1.0
+  - id: GEMARA-SELF-CONTROLS
+    title: Gemara Self-Conformance Controls
+    version: 0.1.0
+  - id: GEMARA-SELF-EVAL-PROTOTYPE
+    title: Prototype self-evaluation log
+    version: 0.1.0
+target:
+  id: gemara-spec-and-go-sdk
+  name: Gemara specification repository and go-gemara SDK
+  type: Software
+summary: 'Prototype audit of 10 controls: 4 strengths, 3 findings, 2 gaps and 1 observation. A release
+  would be blocked until the findings and gaps are resolved or an exception is recorded.'
+criteria:
+- reference-id: GEMARA-SELF-POLICY
+  remarks: Policy that sets the audit's scope and gates.
+- reference-id: GEMARA-SELF-CONTROLS
+  remarks: Controls each result is scored against.
+results:
+- id: AR-01
+  title: The schemas compile and validate without errors
+  type: Strength
+  description: cue eval . --all-errors succeeded
+  criteria-reference:
+    reference-id: GEMARA-SELF-CONTROLS
+    entries:
+    - reference-id: GSC-SCHEMA-01
+  evidence:
+  - id: EV-01
+    type: EvaluationLog
+    collected-at: '2026-12-14T04:30:24Z'
+    source:
+      reference-id: GEMARA-SELF-EVAL-PROTOTYPE
+      entry-id: GSC-SCHEMA-01.01
+- id: AR-02
+  title: Breaking schema changes are detected before merge
+  type: Strength
+  description: ci.yml runs make breaking-check on pull requests to main
+  criteria-reference:
+    reference-id: GEMARA-SELF-CONTROLS
+    entries:
+    - reference-id: GSC-SCHEMA-02
+  evidence:
+  - id: EV-02
+    type: EvaluationLog
+    collected-at: '2026-12-14T04:30:24Z'
+    source:
+      reference-id: GEMARA-SELF-EVAL-PROTOTYPE
+      entry-id: GSC-SCHEMA-02.01
+- id: AR-03
+  title: The SDK tracks the latest specification release
+  type: Finding
+  description: go-gemara Makefile pins spec v1.5.0; latest spec release tag is v1.6.0
+  criteria-reference:
+    reference-id: GEMARA-SELF-CONTROLS
+    entries:
+    - reference-id: GSC-SDK-01
+  evidence:
+  - id: EV-03
+    type: EvaluationLog
+    collected-at: '2026-12-14T04:30:24Z'
+    source:
+      reference-id: GEMARA-SELF-EVAL-PROTOTYPE
+      entry-id: GSC-SDK-01.01
+  recommendations:
+  - id: REC-03
+    text: Bump the pinned specification version, regenerate types and release the SDK.
+    required: true
+- id: AR-04
+  title: Workflow dependencies are pinned
+  type: Strength
+  description: 43 external action references checked; 0 not pinned to a commit SHA
+  criteria-reference:
+    reference-id: GEMARA-SELF-CONTROLS
+    entries:
+    - reference-id: GSC-REL-01
+  evidence:
+  - id: EV-04
+    type: EvaluationLog
+    collected-at: '2026-12-14T04:30:24Z'
+    source:
+      reference-id: GEMARA-SELF-EVAL-PROTOTYPE
+      entry-id: GSC-REL-01.01
+- id: AR-05
+  title: Evaluation results are retained and published
+  type: Finding
+  description: 'Baseline scan results are kept only as workflow artifacts (gemara: retention-days 30;
+    go-gemara: retention-days 30); no Gemara EvaluationLog is published with a release'
+  criteria-reference:
+    reference-id: GEMARA-SELF-CONTROLS
+    entries:
+    - reference-id: GSC-REL-02
+  evidence:
+  - id: EV-05
+    type: EvaluationLog
+    collected-at: '2026-12-14T04:30:24Z'
+    source:
+      reference-id: GEMARA-SELF-EVAL-PROTOTYPE
+      entry-id: GSC-REL-02.01
+  recommendations:
+  - id: REC-05
+    text: Publish the log as a release asset or signed OCI bundle.
+    required: true
+- id: AR-06
+  title: A pre-release audit is completed
+  type: Gap
+  description: No pre-release audit has been defined or run yet; planned for weeks 9 to 11.
+  criteria-reference:
+    reference-id: GEMARA-SELF-CONTROLS
+    entries:
+    - reference-id: GSC-REL-03
+  evidence:
+  - id: EV-06
+    type: EvaluationLog
+    collected-at: '2026-12-14T04:30:24Z'
+    source:
+      reference-id: GEMARA-SELF-EVAL-PROTOTYPE
+      entry-id: GSC-REL-03.01
+  recommendations:
+  - id: REC-06
+    text: Resolve GSC-REL-03 before the release is tagged.
+    required: true
+- id: AR-07
+  title: The security self-assessment is completed
+  type: Finding
+  description: 'gemara: not completed; go-gemara: not completed'
+  criteria-reference:
+    reference-id: GEMARA-SELF-CONTROLS
+    entries:
+    - reference-id: GSC-PROJ-01
+  evidence:
+  - id: EV-07
+    type: EvaluationLog
+    collected-at: '2026-12-14T04:30:24Z'
+    source:
+      reference-id: GEMARA-SELF-EVAL-PROTOTYPE
+      entry-id: GSC-PROJ-01.01
+  recommendations:
+  - id: REC-07
+    text: Resolve GSC-PROJ-01 before the release is tagged.
+    required: true
+- id: AR-08
+  title: The scheduled baseline scan uses the current Baseline release
+  type: Observation
+  description: Both scanners use catalog osps-baseline-2026-02; whether a newer Baseline release exists
+    was not verified in this run.
+  criteria-reference:
+    reference-id: GEMARA-SELF-CONTROLS
+    entries:
+    - reference-id: GSC-PROJ-02
+  evidence:
+  - id: EV-08
+    type: EvaluationLog
+    collected-at: '2026-12-14T04:30:24Z'
+    source:
+      reference-id: GEMARA-SELF-EVAL-PROTOTYPE
+      entry-id: GSC-PROJ-02.01
+- id: AR-09
+  title: Generated outputs contain every schema field
+  type: Gap
+  description: Not run in the prototype. Needs the Go toolchain to generate the OpenAPI projection; planned
+    as a Drift Sentinel check.
+  criteria-reference:
+    reference-id: GEMARA-SELF-CONTROLS
+    entries:
+    - reference-id: GSC-SCHEMA-03
+  evidence:
+  - id: EV-09
+    type: EvaluationLog
+    collected-at: '2026-12-14T04:30:24Z'
+    source:
+      reference-id: GEMARA-SELF-EVAL-PROTOTYPE
+      entry-id: GSC-SCHEMA-03.01
+  recommendations:
+  - id: REC-09
+    text: Compare the field set of each definition in the CUE module with the generated schema and fail
+      on any field that is missing.
+    required: true
+- id: AR-10
+  title: Documentation in the repositories matches the current model
+  type: Strength
+  description: No reference to the retired module path in either repository; the one layer-count mention
+    says seven.
+  criteria-reference:
+    reference-id: GEMARA-SELF-CONTROLS
+    entries:
+    - reference-id: GSC-PROJ-03
+  evidence:
+  - id: EV-10
+    type: EvaluationLog
+    collected-at: '2026-12-14T04:33:59Z'
+    source:
+      reference-id: GEMARA-SELF-EVAL-PROTOTYPE
+      entry-id: GSC-PROJ-03.01

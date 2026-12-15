@@ -1,0 +1,138 @@
+metadata:
+  id: GEMARA-SELF-POLICY
+  type: Policy
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: >
+    Policy that the Gemara specification repository and the go-gemara SDK hold themselves to.
+    It adopts the self-conformance controls and states what contributors and maintainers must do.
+  author:
+    id: dogfooding-mentee
+    name: Gemara Dogfooding Project
+    type: Human
+  mapping-references:
+    - id: GEMARA-SELF-CONTROLS
+      title: Gemara Self-Conformance Controls
+      version: 0.1.0
+    - id: GEMARA-SELF-GUIDANCE
+      title: Gemara Project Objectives
+      version: 0.1.0
+    - id: OSPS-B
+      title: Open Source Project Security Baseline
+      version: "2026-02"
+      url: https://baseline.openssf.org
+title: Gemara Project Self-Conformance Policy
+stakeholders:
+  parties:
+    - id: maintainers
+      name: Gemara maintainers
+      type: Group
+    - id: contributors
+      name: Gemara contributors
+      type: Group
+  roles:
+    - id: maintainer
+      title: Maintainer
+    - id: contributor
+      title: Contributor
+  assignments:
+    - role-id: maintainer
+      party-ids: [maintainers]
+    - role-id: contributor
+      party-ids: [contributors]
+contacts:
+  responsible: [maintainer]
+  accountable: [maintainer]
+  informed: [contributor]
+scope:
+  in:
+    technologies:
+      - CUE schemas
+      - Go SDK
+      - GitHub Actions workflows
+    users:
+      - Contributors
+      - Maintainers
+imports:
+  catalogs:
+    - reference-id: GEMARA-SELF-CONTROLS
+      applicability: [spec-repo, go-sdk]
+      constraints:
+        - id: CR-FIXTURE
+          target-id: GSC-SCHEMA-01
+          text: >
+            A contributor adding a test fixture MUST add its row to test/test-data/fixtures.yaml,
+            and an invalid fixture MUST break exactly one rule.
+        - id: CR-NAV
+          target-id: GSC-SCHEMA-01
+          text: >
+            A contributor who adds, renames or removes a schema definition MUST update
+            schema-nav.yml in the website repository.
+        - id: CR-BREAKING
+          target-id: GSC-SCHEMA-02
+          text: >
+            An intentional breaking change MUST either bump the module major version or add a
+            schema-scoped entry to .oasdiff-allow, and a maintainer MUST approve it.
+        - id: CR-SDK-BUMP
+          target-id: GSC-SDK-01
+          text: >
+            A maintainer MUST bump the SDK's pinned specification version, or open a tracking issue
+            that explains the lag, after each specification release.
+        - id: CR-DEPS
+          target-id: GSC-REL-01
+          text: A contributor adding a workflow dependency MUST pin it to a full commit SHA.
+        - id: CR-AUDIT
+          target-id: GSC-REL-03
+          text: A maintainer MUST complete and file the AuditLog before tagging a release.
+        - id: CR-SELF
+          target-id: GSC-PROJ-01
+          text: Maintainers MUST complete the Security Insights self-assessment and review it at least once per release.
+    - reference-id: OSPS-B
+      constraints:
+        - id: CR-PR-REQUIRED
+          target-id: OSPS-AC-03
+          text: All changes MUST be made through a pull request.
+        - id: CR-TITLE
+          target-id: OSPS-AC-03
+          text: Pull request titles MUST follow the Conventional Commits specification.
+        - id: CR-DCO
+          target-id: OSPS-LE-01
+          text: Every commit MUST carry a DCO sign-off (git commit -s).
+        - id: CR-CHECKS
+          target-id: OSPS-QA-04
+          text: All required checks MUST pass before a pull request is merged.
+  guidance:
+    - reference-id: GEMARA-SELF-GUIDANCE
+adherence:
+  evaluation-methods:
+    - id: EV-CI
+      type: Behavioral
+      mode: Automated
+      required: true
+      description: Self-conformance checks run in CI on every pull request and on a schedule, and write an EvaluationLog.
+    - id: EV-AUDIT
+      type: Intent
+      mode: Manual
+      required: true
+      description: A maintainer reviews the evidence before a release and completes an AuditLog.
+  enforcement-methods:
+    - id: EM-PR-GATE
+      type: Gate
+      mode: Automated
+      required: true
+      description: Required checks block merging a pull request that fails a control.
+    - id: EM-RELEASE-GATE
+      type: Gate
+      mode: Manual
+      required: true
+      description: A release is not tagged until the AuditLog for it is filed.
+  retention-obligations:
+    - id: RO-EVAL-LOGS
+      kind: minimum
+      implements:
+        reference-id: GEMARA-SELF-CONTROLS
+        entry-id: GSC-REL-02.01
+      anchor: collected-at
+      duration: P1Y
+      applies-to: [EvaluationLog, AuditLog]
+  non-compliance: A failed control is raised as an issue; a failed release gate blocks the release until it is fixed or the exception is recorded.

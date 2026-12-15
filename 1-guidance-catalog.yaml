@@ -1,0 +1,75 @@
+metadata:
+  id: GEMARA-SELF-GUIDANCE
+  type: GuidanceCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: >
+    Objectives of the Gemara specification repository and the go-gemara SDK,
+    expressed as guidance so that controls and policy can trace back to intent.
+  author:
+    id: dogfooding-mentee
+    name: Gemara Dogfooding Project
+    type: Human
+title: Gemara Project Objectives
+type: Framework
+front-matter: |
+  Gemara's greatest risk is drift from careful design. These objectives state what
+  the specification repository and the go-gemara SDK are meant to guarantee, so each
+  later artifact (capability, threat, control, policy, evaluation) can be traced to one.
+groups:
+  - id: spec
+    title: Specification
+    description: Objectives for the CUE schemas that form the core specification
+  - id: sdk
+    title: SDK
+    description: Objectives for the go-gemara SDK and other language SDKs
+  - id: release
+    title: Release
+    description: Objectives for how the project publishes and proves its releases
+  - id: community
+    title: Community
+    description: Objectives for contributors, maintainers and newcomers
+guidelines:
+  - id: OBJ-SPEC-01
+    group: spec
+    title: The schemas are a stable public contract
+    objective: >
+      Consumers can rely on released schema versions. A change that breaks existing
+      readers or writers is intentional, reviewed and versioned, never accidental.
+  - id: OBJ-SPEC-02
+    group: spec
+    title: The schemas reject invalid documents
+    objective: >
+      A document that violates a rule stated in the model, such as an id that must be
+      unique, fails validation. Every rule has at least one negative test fixture.
+  - id: OBJ-SDK-01
+    group: sdk
+    title: The SDK reflects the released specification
+    objective: >
+      Each SDK states which specification release it was generated from, and a newer
+      specification release is reflected in the SDK within a defined time or the lag is
+      documented.
+  - id: OBJ-REL-01
+    group: release
+    title: Every release carries verifiable evidence
+    objective: >
+      A release can be traced to the checks it passed. Evaluation results are retained
+      and published as Gemara artifacts, not only as short-lived CI output.
+  - id: OBJ-REL-02
+    group: release
+    title: Release and CI dependencies are trustworthy
+    objective: >
+      Build and release workflows depend only on pinned, reviewable components, and
+      release outputs carry provenance.
+  - id: OBJ-COM-01
+    group: community
+    title: Documentation matches the model
+    objective: >
+      A newcomer who follows the documentation reaches a working result without hitting
+      stale instructions, renamed paths or contradictory layer descriptions.
+  - id: OBJ-COM-02
+    group: community
+    title: The project meets and shows its own security baseline
+    objective: >
+      The project applies the OSPS Baseline to itself, keeps its self-assessment current
+      and states the results in machine-readable form.

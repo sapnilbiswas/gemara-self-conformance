@@ -1,0 +1,202 @@
+metadata:
+  id: GEMARA-SELF-CONTROLS
+  type: ControlCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: CI self-checks and pre-release steps for the Gemara specification repository and the go-gemara SDK
+  author:
+    id: dogfooding-mentee
+    name: Gemara Dogfooding Project
+    type: Human
+  applicability-groups:
+    - id: spec-repo
+      title: Specification repository
+      description: Applies to gemaraproj/gemara
+    - id: go-sdk
+      title: go-gemara SDK
+      description: Applies to gemaraproj/go-gemara
+  mapping-references:
+    - id: GEMARA-SELF-GUIDANCE
+      title: Gemara Project Objectives
+      version: 0.1.0
+    - id: GEMARA-SELF-THREATS
+      title: Gemara Project Failure Modes
+      version: 0.1.0
+title: Gemara Self-Conformance Controls
+groups:
+  - id: schema
+    title: Schema integrity
+    description: Controls on the CUE schemas and their compatibility
+  - id: sdk
+    title: SDK conformance
+    description: Controls tying the SDK to the specification
+  - id: release
+    title: Release integrity
+    description: Controls on the pipeline and the evidence a release carries
+  - id: project
+    title: Project practice
+    description: Controls on self-assessment and baseline tracking
+controls:
+  - id: GSC-SCHEMA-01
+    group: schema
+    title: The schemas compile and validate without errors
+    objective: Ensure the specification can always be evaluated, so no schema change merges in a broken state.
+    guidelines:
+      - reference-id: GEMARA-SELF-GUIDANCE
+        entries:
+          - reference-id: OBJ-SPEC-02
+    threats:
+      - reference-id: GEMARA-SELF-THREATS
+        entries:
+          - reference-id: FM-04
+    assessment-requirements:
+      - id: GSC-SCHEMA-01.01
+        text: The specification repository MUST evaluate all CUE schemas without errors (cue eval . --all-errors).
+        applicability: [spec-repo]
+  - id: GSC-SCHEMA-02
+    group: schema
+    title: Breaking schema changes are detected before merge
+    objective: Prevent an accidental break of consumers by comparing each change with the latest release.
+    guidelines:
+      - reference-id: GEMARA-SELF-GUIDANCE
+        entries:
+          - reference-id: OBJ-SPEC-01
+    threats:
+      - reference-id: GEMARA-SELF-THREATS
+        entries:
+          - reference-id: FM-05
+    assessment-requirements:
+      - id: GSC-SCHEMA-02.01
+        text: The pull request workflow MUST run the compatibility check against the latest released baseline.
+        applicability: [spec-repo]
+  - id: GSC-SDK-01
+    group: sdk
+    title: The SDK tracks the latest specification release
+    objective: Keep SDK types and its stated schema version in step with the specification.
+    guidelines:
+      - reference-id: GEMARA-SELF-GUIDANCE
+        entries:
+          - reference-id: OBJ-SDK-01
+    threats:
+      - reference-id: GEMARA-SELF-THREATS
+        entries:
+          - reference-id: FM-01
+    assessment-requirements:
+      - id: GSC-SDK-01.01
+        text: The specification version the SDK is generated from MUST equal the latest specification release, or the lag MUST be recorded in a tracking issue.
+        applicability: [go-sdk]
+        recommendation: Bump the pinned specification version, regenerate types and release the SDK.
+  - id: GSC-REL-01
+    group: release
+    title: Workflow dependencies are pinned
+    objective: Stop a changed upstream action from altering what the project builds or releases.
+    guidelines:
+      - reference-id: GEMARA-SELF-GUIDANCE
+        entries:
+          - reference-id: OBJ-REL-02
+    threats:
+      - reference-id: GEMARA-SELF-THREATS
+        entries:
+          - reference-id: FM-06
+    assessment-requirements:
+      - id: GSC-REL-01.01
+        text: Every external action or reusable workflow reference MUST be pinned to a full commit SHA.
+        applicability: [spec-repo, go-sdk]
+  - id: GSC-REL-02
+    group: release
+    title: Evaluation results are retained and published
+    objective: Make it possible to show later which checks a release passed.
+    guidelines:
+      - reference-id: GEMARA-SELF-GUIDANCE
+        entries:
+          - reference-id: OBJ-REL-01
+    threats:
+      - reference-id: GEMARA-SELF-THREATS
+        entries:
+          - reference-id: FM-07
+    assessment-requirements:
+      - id: GSC-REL-02.01
+        text: Each release MUST publish its evaluation results as a Gemara EvaluationLog that outlives workflow artifact retention.
+        applicability: [spec-repo, go-sdk]
+        recommendation: Publish the log as a release asset or signed OCI bundle.
+  - id: GSC-REL-03
+    group: release
+    title: A pre-release audit is completed
+    objective: Confirm, with a human review of the evidence, that a release meets the policy.
+    guidelines:
+      - reference-id: GEMARA-SELF-GUIDANCE
+        entries:
+          - reference-id: OBJ-REL-01
+    threats:
+      - reference-id: GEMARA-SELF-THREATS
+        entries:
+          - reference-id: FM-07
+    assessment-requirements:
+      - id: GSC-REL-03.01
+        text: Before a release is tagged, a maintainer MUST complete an AuditLog that covers every required control.
+        applicability: [spec-repo, go-sdk]
+  - id: GSC-PROJ-01
+    group: project
+    title: The security self-assessment is completed
+    objective: Let others verify the project's own claims about its security practices.
+    guidelines:
+      - reference-id: GEMARA-SELF-GUIDANCE
+        entries:
+          - reference-id: OBJ-COM-02
+    threats:
+      - reference-id: GEMARA-SELF-THREATS
+        entries:
+          - reference-id: FM-09
+    assessment-requirements:
+      - id: GSC-PROJ-01.01
+        text: The Security Insights file MUST contain a completed self-assessment.
+        applicability: [spec-repo, go-sdk]
+  - id: GSC-PROJ-02
+    group: project
+    title: The scheduled baseline scan uses the current Baseline release
+    objective: Report conformance against the version of the standard that is in force.
+    guidelines:
+      - reference-id: GEMARA-SELF-GUIDANCE
+        entries:
+          - reference-id: OBJ-COM-02
+    threats:
+      - reference-id: GEMARA-SELF-THREATS
+        entries:
+          - reference-id: FM-08
+    assessment-requirements:
+      - id: GSC-PROJ-02.01
+        text: The catalog version used by the Baseline scan MUST match the latest published Baseline release.
+        applicability: [spec-repo, go-sdk]
+  - id: GSC-SCHEMA-03
+    group: schema
+    title: Generated outputs contain every schema field
+    objective: Keep derived outputs, such as the OpenAPI projection, complete so downstream types and docs do not lose fields.
+    guidelines:
+      - reference-id: GEMARA-SELF-GUIDANCE
+        entries:
+          - reference-id: OBJ-SPEC-01
+    threats:
+      - reference-id: GEMARA-SELF-THREATS
+        entries:
+          - reference-id: FM-02
+    assessment-requirements:
+      - id: GSC-SCHEMA-03.01
+        text: Every field of every published CUE definition, including aliased and embedded fields, MUST appear in the generated OpenAPI projection.
+        applicability: [spec-repo]
+        recommendation: Compare the field set of each definition in the CUE module with the generated schema and fail on any field that is missing.
+  - id: GSC-PROJ-03
+    group: project
+    title: Documentation in the repositories matches the current model
+    objective: Stop stale paths and contradictory descriptions from misleading newcomers.
+    guidelines:
+      - reference-id: GEMARA-SELF-GUIDANCE
+        entries:
+          - reference-id: OBJ-COM-01
+    threats:
+      - reference-id: GEMARA-SELF-THREATS
+        entries:
+          - reference-id: FM-03
+    assessment-requirements:
+      - id: GSC-PROJ-03.01
+        text: Markdown and source files MUST NOT refer to the retired ossf/gemara module path or describe a layer count other than seven.
+        applicability: [spec-repo, go-sdk]

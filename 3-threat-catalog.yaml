@@ -1,0 +1,121 @@
+metadata:
+  id: GEMARA-SELF-THREATS
+  type: ThreatCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Failure modes of the Gemara specification repository and the go-gemara SDK
+  author:
+    id: dogfooding-mentee
+    name: Gemara Dogfooding Project
+    type: Human
+  mapping-references:
+    - id: GEMARA-SELF-CAPABILITIES
+      title: Gemara Project Features
+      version: 0.1.0
+title: Gemara Project Failure Modes
+groups:
+  - id: drift
+    title: Drift
+    description: Parts of the project fall out of step with each other
+  - id: integrity
+    title: Integrity
+    description: Invalid or tampered content is accepted or shipped
+  - id: assurance
+    title: Assurance
+    description: The project cannot show that it meets its own standards
+threats:
+  - id: FM-01
+    group: drift
+    title: SDK built from an outdated specification
+    description: >
+      A specification release ships but the SDK stays pinned to an older release, so
+      consumers validate and generate against a model that no longer matches the spec.
+    capabilities:
+      - reference-id: GEMARA-SELF-CAPABILITIES
+        entries:
+          - reference-id: CAP-SDK-01
+  - id: FM-02
+    group: drift
+    title: Generated outputs omit schema fields
+    description: >
+      A projection of the schemas, such as the OpenAPI file used by the website and
+      downstream type generators, drops fields or rules, so downstream types lose data.
+    capabilities:
+      - reference-id: GEMARA-SELF-CAPABILITIES
+        entries:
+          - reference-id: CAP-SPEC-04
+          - reference-id: CAP-REL-02
+  - id: FM-03
+    group: drift
+    title: Documentation contradicts the model
+    description: >
+      Docs keep describing renamed paths or an older number of layers, so newcomers follow
+      instructions that no longer work.
+    capabilities:
+      - reference-id: GEMARA-SELF-CAPABILITIES
+        entries:
+          - reference-id: CAP-REL-02
+  - id: FM-04
+    group: integrity
+    title: Schema accepts an invalid document
+    description: >
+      A rule the model states in prose, such as unique ids or consistent dates, is not
+      enforced by the schema, so an invalid log or catalog passes validation.
+    capabilities:
+      - reference-id: GEMARA-SELF-CAPABILITIES
+        entries:
+          - reference-id: CAP-SPEC-01
+          - reference-id: CAP-SPEC-02
+          - reference-id: CAP-SPEC-03
+  - id: FM-05
+    group: integrity
+    title: Breaking schema change reaches consumers
+    description: >
+      A schema change removes or tightens something existing readers or writers depend on and is released
+      without a major version or an explicit allowance.
+    capabilities:
+      - reference-id: GEMARA-SELF-CAPABILITIES
+        entries:
+          - reference-id: CAP-SPEC-04
+          - reference-id: CAP-REL-01
+  - id: FM-06
+    group: integrity
+    title: Compromised build or release dependency
+    description: >
+      A CI action or reusable workflow that is not pinned changes under the project, and the
+      release pipeline publishes tampered output.
+    capabilities:
+      - reference-id: GEMARA-SELF-CAPABILITIES
+        entries:
+          - reference-id: CAP-REL-01
+          - reference-id: CAP-REL-02
+  - id: FM-07
+    group: assurance
+    title: Release without retained evidence
+    description: >
+      Check results exist only as short-lived workflow artifacts, so nobody can later show
+      which checks a given release passed.
+    capabilities:
+      - reference-id: GEMARA-SELF-CAPABILITIES
+        entries:
+          - reference-id: CAP-REL-03
+  - id: FM-08
+    group: assurance
+    title: Scanner baseline is out of date
+    description: >
+      The scheduled scan keeps using an older Baseline catalog, so the project reports
+      conformance to a standard that has since changed.
+    capabilities:
+      - reference-id: GEMARA-SELF-CAPABILITIES
+        entries:
+          - reference-id: CAP-REL-03
+  - id: FM-09
+    group: assurance
+    title: Self-assessment never completed
+    description: >
+      The security self-assessment stays unfinished, so the project's own claims about its
+      security practices cannot be checked.
+    capabilities:
+      - reference-id: GEMARA-SELF-CAPABILITIES
+        entries:
+          - reference-id: CAP-REL-03

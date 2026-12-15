@@ -1,0 +1,66 @@
+metadata:
+  id: GEMARA-SELF-CAPABILITIES
+  type: CapabilityCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Features of the Gemara specification repository and the go-gemara SDK
+  author:
+    id: dogfooding-mentee
+    name: Gemara Dogfooding Project
+    type: Human
+title: Gemara Project Features
+groups:
+  - id: spec-repo
+    title: Specification repository
+    description: Capabilities provided by gemaraproj/gemara
+  - id: go-sdk
+    title: go-gemara SDK
+    description: Capabilities provided by gemaraproj/go-gemara
+  - id: release-pipeline
+    title: Release pipeline
+    description: Capabilities that publish the specification and its derived outputs
+capabilities:
+  - id: CAP-SPEC-01
+    group: spec-repo
+    title: Schema definition
+    description: Defines each Gemara artifact type as a CUE schema, one file per artifact type, with lifecycle status per file.
+  - id: CAP-SPEC-02
+    group: spec-repo
+    title: Schema validation
+    description: Validates YAML or JSON documents against a schema with cue vet, including cross-field rules such as unique ids.
+  - id: CAP-SPEC-03
+    group: spec-repo
+    title: Fixture-driven schema tests
+    description: Checks every valid and invalid test fixture against its declared definition and expected error.
+  - id: CAP-SPEC-04
+    group: spec-repo
+    title: Compatibility gate
+    description: Projects the schemas to OpenAPI and compares them to the latest release to detect breaking changes.
+  - id: CAP-SDK-01
+    group: go-sdk
+    title: Type generation from the specification
+    description: Generates Go types from a pinned specification release and stamps the schema version into the SDK.
+  - id: CAP-SDK-02
+    group: go-sdk
+    title: Document loading and validation
+    description: Loads Gemara documents of any artifact type into typed structures and validates them.
+  - id: CAP-SDK-03
+    group: go-sdk
+    title: Bundling
+    description: Assembles a policy with its imports and packs it as an OCI bundle.
+  - id: CAP-SDK-04
+    group: go-sdk
+    title: Format export
+    description: Exports Gemara artifacts to OSCAL and evaluation results to SARIF.
+  - id: CAP-REL-01
+    group: release-pipeline
+    title: Versioned module publishing
+    description: Publishes the CUE module to the central registry on release.
+  - id: CAP-REL-02
+    group: release-pipeline
+    title: Derived artifact publishing
+    description: Attaches the OpenAPI projection to the release and notifies the website to regenerate its reference pages.
+  - id: CAP-REL-03
+    group: release-pipeline
+    title: Baseline scanning
+    description: Scans the repository weekly against OSPS Baseline and uploads SARIF and result files.
